@@ -11,8 +11,10 @@ window.ANCHIMALLEN_DATA = {
     ubicacionCorta: "Galpón Gastronómico · Camino Internacional s/n, Puerto Fuy",
     historiaCorta:
       "Con más de 3 años de trayectoria como cerveceros artesanales, elaboramos nuestra cerveza con agua de vertiente natural y la mejor calidad en insumos y lúpulos.",
-    whatsappNumero: "56947334188", // Formato internacional sin + ni espacios
+    whatsappNumero: "56947334188", // Contacto principal (sin + ni espacios)
     telefonoVisible: "+56 9 4733 4188",
+    whatsappSecundario: "56997846528", // Segundo número de contacto
+    telefonoSecundarioVisible: "+56 9 9784 6528",
     email: "anchimallenkoo2021@gmail.com",
     instagram: "https://www.instagram.com/anchimallen_koo/",
     instagramHandle: "@anchimallen_koo",
@@ -79,8 +81,8 @@ window.ANCHIMALLEN_DATA = {
       direccion: "Galpón Gastronómico · Camino Internacional Puerto Fuy s/n",
       referencia: "Punto de venta oficial. Temporada alta (Ene–Mar y Jul) 11:30–00:00 · Resto del año 12:00–22:00.",
       distanciaNota: "A ~110 metros (1–2 min caminando) de Anchimallen_koo food truck.",
-      lat: -39.872448,
-      lng: -71.8916098,
+      lat: -39.871980,
+      lng: -71.891154,
       googleMapsUrl: "https://maps.app.goo.gl/mysHQdsvpKsmWyR98"
     },
     {
@@ -110,7 +112,6 @@ window.ANCHIMALLEN_DATA = {
       colorHex: "#E8A322",
       colorBorde: "#B8780E",
       abv: "4,5°",
-      destacada: "Elegida en verano",
       descripcion: "Preparada con los mejores granos para una sensación fresca y liviana. Muy elegida especialmente en verano.",
       formatos: [
         { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
@@ -127,7 +128,6 @@ window.ANCHIMALLEN_DATA = {
       colorHex: "#C75A16",
       colorBorde: "#8E3A0A",
       abv: "5,0°",
-      destacada: "La favorita de todos",
       descripcion: "Nuestra cerveza ámbar es la favorita de todos: equilibrada, con carácter y perfecta para conocer nuestra planta.",
       formatos: [
         { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
@@ -161,7 +161,6 @@ window.ANCHIMALLEN_DATA = {
       colorHex: "#2E1C12",
       colorBorde: "#170D08",
       abv: "5,8°",
-      destacada: "Elegida en invierno",
       descripcion: "Cerveza negra muy intensa, no muy amarga pero con mucho cuerpo. La más elegida para los días fríos.",
       formatos: [
         { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },

@@ -25,11 +25,11 @@ anchimallen-koo/
 
 1. **Inicio / Hub**
    - Estado en vivo (**Abierto / Cerrado**) del Galpón Gastronómico según la hora de Chile (`America/Santiago`).
-   - Selector de temporada con detección automática: **Temporada Alta** (*Enero, Febrero, Marzo y Julio*: `11:30 – 00:00`) y **Resto del año** (`12:00 – 22:00`).
+   - Selector de temporada con detección automática: **Temporada Alta** (_Enero, Febrero, Marzo y Julio_: `11:30 – 00:00`) y **Resto del año** (`12:00 – 22:00`).
    - Accesos rápidos a **Cervezas & Pre-pedido**, **Carta del Foodtruck** y **Cómo llegar**.
    - **Mapa interactivo con Leaflet** (sin API key):
-     - Vista **Satelital** por defecto (*Esri World Imagery* + etiquetas).
-     - Vista **Calles (liviano)** (*OpenStreetMap*) para conexiones lentas.
+     - Vista **Satelital** por defecto (_Esri World Imagery_ + etiquetas).
+     - Vista **Calles (liviano)** (_OpenStreetMap_) para conexiones lentas.
      - Botón **Ver ambos** que encuadra los 2 pines unidos por una línea referencial (~110 m).
      - Enlaces directos a **Google Maps**, **Waze** y copia rápida de coordenadas.
 2. **Catálogo de Cervezas + Pre-pedido**
@@ -46,10 +46,10 @@ anchimallen-koo/
 
 ## Ubicaciones configuradas
 
-| Pin | Lugar | Coordenadas | Google Maps |
-| --- | --- | --- | --- |
-| 1 | **Cervecería Anchimallén-Koo** | `-39.872448, -71.8916098` | [Ver pin oficial](https://maps.app.goo.gl/mysHQdsvpKsmWyR98) |
-| 2 | **Anchimallen_koo food truck** *(referencial)* | `-39.872972, -71.890500` | [Ver ubicación referencial](https://maps.app.goo.gl/eoFxZkiDhWB8EM2V6) |
+| Pin | Lugar                                          | Coordenadas               | Google Maps                                                            |
+| --- | ---------------------------------------------- | ------------------------- | ---------------------------------------------------------------------- |
+| 1   | **Cervecería Anchimallén-Koo**                 | `-39.872448, -71.8916098` | [Ver pin oficial](https://maps.app.goo.gl/mysHQdsvpKsmWyR98)           |
+| 2   | **Anchimallen_koo food truck** _(referencial)_ | `-39.872972, -71.890500`  | [Ver ubicación referencial](https://maps.app.goo.gl/eoFxZkiDhWB8EM2V6) |
 
 ## Cómo ejecutar localmente
 
@@ -68,7 +68,7 @@ anchimallen-koo/
 
 Todo el contenido editable está centralizado en `js/data.js`:
 
-- **`marca`**: nombre, lema (`Agua de Duende`), WhatsApp (`56947334188`), correo (`anchimallenkoo2021@gmail.com`), Instagram (`@anchimallen_koo`) y medios de pago.
+- **`marca`**: nombre, lema (`Agua de Duende`), WhatsApp principal (`56947334188`), segundo WhatsApp (`56997846528`), correo (`anchimallenkoo2021@gmail.com`), Instagram (`@anchimallen_koo`) y medios de pago.
 - **`temporadaConfig`**: `"auto"` (detecta Temporada Alta en Ene–Mar y Jul, o Resto del año según fecha en Chile), `"alta"` o `"regular"`.
 - **`temporadas`**: días y horarios de atención de cada temporada.
 - **`ubicaciones`**: coordenadas `lat`/`lng`, textos y enlaces de Google Maps para ambos pines.
@@ -77,8 +77,4 @@ Todo el contenido editable está centralizado en `js/data.js`:
 ## Pendientes por confirmar
 
 - Pin oficial en Google Maps de `Anchimallen_koo food truck` (actualmente referencial).
-- *(Opcional)* Lista de cabañas/emprendimientos aliados si se decide retomar una sección de red local.
-
-## Publicación
-
-Al ser un sitio 100% estático, puede publicarse gratis y sin configuración compleja en **GitHub Pages**, **Cloudflare Pages**, **Netlify** o **Vercel** apuntando a la raíz del repositorio.
+- _(Opcional)_ Lista de cabañas/emprendimientos aliados si se decide retomar una sección de red local.

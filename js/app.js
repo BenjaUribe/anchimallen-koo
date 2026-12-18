@@ -462,15 +462,14 @@
               <div class="beer-info">
                 <div class="beer-title-row">
                   <h2>${escapeHTML(beer.nombre)}</h2>
-                  <span class="badge badge--amber">${escapeHTML(beer.destacada)}</span>
+                  ${beer.destacada ? `<span class="badge badge--amber">${escapeHTML(beer.destacada)}</span>` : ""}
                 </div>
                 <div class="beer-specs">
                   <span>${escapeHTML(beer.estilo)}</span>
-                  <span>·</span>
-                  <span>${escapeHTML(beer.abv)} alc.</span>
+                  ${beer.abv ? `<span>·</span><span>${escapeHTML(beer.abv)} alc.</span>` : ""}
                   ${beer.ibu ? `<span>·</span><span>${escapeHTML(beer.ibu)}</span>` : ""}
                 </div>
-                <p class="beer-desc">${escapeHTML(beer.descripcion)}</p>
+                ${beer.descripcion ? `<p class="beer-desc">${escapeHTML(beer.descripcion)}</p>` : ""}
               </div>
             </div>
             <div class="format-rows">${formatosHtml}</div>
@@ -650,7 +649,7 @@
     actualizarResumenPedido();
   }
 
-  function construirUrlWhatsAppPedido() {
+  function construirUrlWhatsAppPedido(numeroDestino) {
     const items = obtenerItemsCarrito();
     const entrega = obtenerEntregaActiva();
     const nombre = (document.getElementById("customer-name")?.value || "").trim();
@@ -684,7 +683,8 @@
     if (nota) lineas.push(`Comentario: ${nota}`);
 
     const texto = encodeURIComponent(lineas.join("\n"));
-    return `https://wa.me/${DATA.marca.whatsappNumero}?text=${texto}`;
+    const numero = numeroDestino || DATA.marca.whatsappNumero;
+    return `https://wa.me/${numero}?text=${texto}`;
   }
 
   // =========================================================================
@@ -773,12 +773,32 @@
   // 7. Enlaces globales y eventos
   // =========================================================================
   function initFooterLinks() {
+    const saludo = encodeURIComponent(
+      "Hola Anchimallén-Koo! Les escribo desde su página web."
+    );
     const wa = document.getElementById("footer-whatsapp");
     if (wa) {
-      wa.href = `https://wa.me/${DATA.marca.whatsappNumero}?text=${encodeURIComponent(
-        "Hola Anchimallén-Koo! Les escribo desde su página web."
-      )}`;
+      wa.href = `https://wa.me/${DATA.marca.whatsappNumero}?text=${saludo}`;
       wa.textContent = `WhatsApp (${DATA.marca.telefonoVisible})`;
+    }
+    const waAlt = document.getElementById("footer-whatsapp-alt");
+    if (waAlt) {
+      if (DATA.marca.whatsappSecundario) {
+        waAlt.href = `https://wa.me/${DATA.marca.whatsappSecundario}?text=${saludo}`;
+        waAlt.textContent = `WhatsApp 2 (${DATA.marca.telefonoSecundarioVisible})`;
+        waAlt.hidden = false;
+      } else {
+        waAlt.hidden = true;
+      }
+    }
+    const altOrderBtn = document.getElementById("send-whatsapp-alt-btn");
+    if (altOrderBtn) {
+      if (DATA.marca.whatsappSecundario) {
+        altOrderBtn.textContent = `Enviar al 2° WhatsApp (${DATA.marca.telefonoSecundarioVisible})`;
+        altOrderBtn.hidden = false;
+      } else {
+        altOrderBtn.hidden = true;
+      }
     }
     const ig = document.getElementById("footer-instagram");
     if (ig && DATA.marca.instagram) {
@@ -850,11 +870,19 @@
       });
     }
 
-    // Enviar a WhatsApp
+    // Enviar a WhatsApp (principal y secundario)
     const waBtn = document.getElementById("send-whatsapp-btn");
     if (waBtn) {
       waBtn.addEventListener("click", () => {
-        const url = construirUrlWhatsAppPedido();
+        const url = construirUrlWhatsAppPedido(DATA.marca.whatsappNumero);
+        window.open(url, "_blank", "noopener");
+      });
+    }
+
+    const waAltBtn = document.getElementById("send-whatsapp-alt-btn");
+    if (waAltBtn) {
+      waAltBtn.addEventListener("click", () => {
+        const url = construirUrlWhatsAppPedido(DATA.marca.whatsappSecundario);
         window.open(url, "_blank", "noopener");
       });
     }
