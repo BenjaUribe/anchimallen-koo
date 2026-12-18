@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Anchimallén-Koo · Cervecería Artesanal &amp; Foodtruck en Neltume</title>
+  <meta name="description" content="Cerveza artesanal de cordillera elaborada con agua de vertiente en Neltume y Puerto Fuy. Catálogo con pre-pedido por WhatsApp, carta del Foodtruck y ubicación.">
+  <meta name="theme-color" content="#1C1915">
+  <link rel="icon" type="image/png" href="assets/img/logo-240.png">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+  <!-- Encabezado superior fijo -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="#inicio" class="brand" data-nav="inicio" aria-label="Anchimallén-Koo Agua de Duende">
+        <img src="assets/img/logo-240.png" alt="Logo Anchimallén-Koo Agua de Duende" class="brand-logo" width="42" height="41" decoding="async">
+        <span class="brand-text">
+          <strong class="brand-name">Anchimallén-Koo</strong>
+          <span class="brand-sub">Agua de Duende · Puerto Fuy</span>
+        </span>
+      </a>
+
+      <!-- Navegación desktop -->
+      <nav class="desktop-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-link is-active" data-nav="inicio">Inicio</button>
+        <button type="button" class="nav-link" data-nav="cervezas">
+          Cervezas
+          <span class="nav-badge" id="nav-cart-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="foodtruck">Foodtruck</button>
+      </nav>
+
+      <!-- Pill de estado rápido -->
+      <div class="topbar-status" id="topbar-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Cargando…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main">
+    <!-- =========================================================
+         VISTA 1: INICIO / HUB
+         ========================================================= -->
+    <section id="view-inicio" class="view is-active" data-view="inicio" aria-labelledby="hero-title">
+      <div class="container">
+        <!-- Hero compacto -->
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="hero-brand-row">
+              <img src="assets/img/logo-240.png" alt="Anchimallén-Koo · Agua de Duende" class="hero-logo" width="84" height="81" decoding="async">
+              <div>
+                <p class="eyebrow">Agua de Duende · Puerto Fuy &amp; Neltume</p>
+                <h1 id="hero-title">Cerveza artesanal preparada con agua de vertiente natural</h1>
+              </div>
+            </div>
+            <p class="hero-lead">
+              Más de 3 años de trayectoria cervecera con la mejor calidad en insumos y lúpulos. Arma tu pre-pedido directo a WhatsApp o visítanos en nuestro Punto de Venta y Foodtruck.
+            </p>
+          </div>
+
+          <!-- Tarjeta de Estado Actual (Abierto/Cerrado + Modo Verano/Invierno) -->
+          <aside class="status-card" id="status-card" aria-label="Estado y horario actual">
+            <div class="status-card-head">
+              <div class="status-pill" id="live-status-pill">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="live-status-label">Verificando…</span>
+              </div>
+              <span class="season-tag" id="season-tag">Modo Verano</span>
+            </div>
+
+            <p class="status-today" id="status-today-hours">Horario de hoy…</p>
+            <p class="status-summary" id="status-season-summary"></p>
+            <p class="status-note" id="status-season-note"></p>
+
+            <div class="season-switcher" role="group" aria-label="Ver horario por temporada">
+              <span class="season-switcher-label">Temporada:</span>
+              <button type="button" class="season-btn" data-season="verano">☀ Verano</button>
+              <button type="button" class="season-btn" data-season="invierno">❄ Invierno</button>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Accesos rápidos -->
+        <section class="section" aria-labelledby="quick-access-title">
+          <h2 id="quick-access-title" class="sr-only">Accesos rápidos</h2>
+          <div class="quick-grid">
+            <button type="button" class="quick-card quick-card--amber" data-nav="cervezas">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 7h10v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7z"/>
+                  <path d="M15 9h2.5a2.5 2.5 0 0 1 0 5H15"/>
+                  <path d="M7 7a2.5 2.5 0 0 1 2.2-3.5A3 3 0 0 1 14 4.5 2 2 0 0 1 15 7"/>
+                </svg>
+              </span>
+              <span class="quick-body">
+                <strong>Cervezas &amp; Pre-pedido</strong>
+                <span>Rubia, Ámbar, Porter y packs directo a WhatsApp</span>
+              </span>
+              <span class="quick-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <button type="button" class="quick-card quick-card--forest" data-nav="foodtruck">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 15h18"/>
+                  <path d="M5 15v-3a7 7 0 0 1 14 0v3"/>
+                  <path d="M12 5V3"/>
+                  <path d="M4 18h16"/>
+                </svg>
+              </span>
+              <span class="quick-body">
+                <strong>Carta del Foodtruck</strong>
+                <span>Solo presencial · a pasos de la cervecería</span>
+              </span>
+              <span class="quick-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <a href="#como-llegar" class="quick-card quick-card--stone" id="quick-map-btn">
+              <span class="quick-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/>
+                  <circle cx="12" cy="11" r="2.2"/>
+                </svg>
+              </span>
+              <span class="quick-body">
+                <strong>Cómo llegar (2 pines)</strong>
+                <span>Punto de venta y Foodtruck en Neltume</span>
+              </span>
+              <span class="quick-arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- Cómo llegar (Mapa interactivo satelital / calles con dos pines) -->
+        <section id="como-llegar" class="section" aria-labelledby="map-title">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">Mapa satelital interactivo · 2 ubicaciones</p>
+              <h2 id="map-title">Cómo llegar a nuestros 2 puntos</h2>
+            </div>
+            <div class="pin-tabs" role="tablist" aria-label="Seleccionar ubicación">
+              <button type="button" class="pin-tab is-active" role="tab" aria-selected="true" data-pin-select="venta">
+                1. Cervecería
+              </button>
+              <button type="button" class="pin-tab" role="tab" aria-selected="false" data-pin-select="foodtruck">
+                2. Food Truck
+              </button>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <!-- Mapa Leaflet (Satelital + Calles) -->
+            <div class="map-wrapper">
+              <div class="map-toolbar" role="group" aria-label="Controles del mapa">
+                <div class="map-layer-group">
+                  <button type="button" class="map-ctrl-btn is-active" data-map-layer="satelital">Satelital</button>
+                  <button type="button" class="map-ctrl-btn" data-map-layer="calles">Calles (liviano)</button>
+                </div>
+                <button type="button" class="map-ctrl-btn" id="map-fit-both">Ver ambos</button>
+              </div>
+              <div id="leaflet-map" class="leaflet-map-box" aria-label="Mapa satelital de Cervecería Anchimallén-Koo y Anchimallen_koo food truck">
+                <div class="map-fallback" id="map-fallback">
+                  Cargando mapa satelital… Si tienes señal débil, usa los botones directos de Google Maps o Waze.
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel de detalle del pin activo -->
+            <div class="pin-details" id="pin-details" aria-live="polite">
+              <!-- Renderizado por app.js -->
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 2: CATÁLOGO DE CERVEZAS + PRE-PEDIDO
+         ========================================================= -->
+    <section id="view-cervezas" class="view" data-view="cervezas" aria-labelledby="beers-title" hidden>
+      <div class="container">
+        <div class="view-header">
+          <p class="section-kicker">Catálogo &amp; Pre-pedido por WhatsApp</p>
+          <h1 id="beers-title">Nuestras Cervezas</h1>
+          <p class="view-lead">
+            Elige tus variedades y formatos. Al terminar, armamos el resumen listo para enviarlo directo a nuestro WhatsApp y confirmar stock o entrega.
+          </p>
+        </div>
+
+        <div class="catalog-layout">
+          <div class="beer-list" id="beer-list">
+            <!-- Renderizado por app.js -->
+          </div>
+
+          <!-- Panel de Pre-pedido -->
+          <aside class="order-panel" id="order-panel" aria-labelledby="order-title">
+            <div class="order-panel-head">
+              <h2 id="order-title">Tu Pre-pedido</h2>
+              <button type="button" class="text-btn" id="clear-cart-btn" hidden>Vaciar</button>
+            </div>
+
+            <div id="order-items-container" class="order-items">
+              <!-- Renderizado por app.js -->
+            </div>
+
+            <div class="order-section">
+              <p class="order-label">Modalidad de entrega</p>
+              <div class="delivery-options" id="delivery-options" role="radiogroup" aria-label="Modalidad de entrega">
+                <!-- Renderizado por app.js -->
+              </div>
+            </div>
+
+            <div class="order-section">
+              <label class="order-label" for="customer-name">Tu nombre o cabaña (opcional)</label>
+              <input type="text" id="customer-name" class="input" placeholder="Ej: Camila · Cabaña en Neltume" autocomplete="name" maxlength="80">
+            </div>
+
+            <div class="order-section">
+              <label class="order-label" for="customer-note">Comentario (opcional)</label>
+              <input type="text" id="customer-note" class="input" placeholder="Ej: Retiro hoy tipo 18:00" maxlength="140">
+            </div>
+
+            <div class="order-total-row">
+              <span>Total referencial</span>
+              <strong id="order-total">$0</strong>
+            </div>
+
+            <button type="button" class="btn-whatsapp" id="send-whatsapp-btn">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.89 9.9zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              <span id="send-whatsapp-label">Consultar por WhatsApp</span>
+            </button>
+            <p class="order-disclaimer">Se abre WhatsApp con el mensaje listo. Sin pagos en línea ni registro.</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Barra flotante móvil para ir al resumen del pedido -->
+      <div class="mobile-cart-bar" id="mobile-cart-bar" hidden>
+        <div class="mobile-cart-info">
+          <strong id="mobile-cart-count">0 productos</strong>
+          <span id="mobile-cart-total">$0</span>
+        </div>
+        <button type="button" class="btn-primary btn-sm" id="jump-to-order-btn">Ver pedido ↓</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VISTA 3: CARTA DEL FOODTRUCK
+         ========================================================= -->
+    <section id="view-foodtruck" class="view" data-view="foodtruck" aria-labelledby="foodtruck-title" hidden>
+      <div class="container">
+        <div class="view-header">
+          <p class="section-kicker">Cocina al paso · Patio Cervecero</p>
+          <h1 id="foodtruck-title">Carta del Foodtruck</h1>
+        </div>
+
+        <!-- Aviso prominente obligatorio -->
+        <div class="presencial-banner" role="note" aria-label="Aviso de venta presencial">
+          <div class="presencial-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <div class="presencial-body">
+            <strong id="foodtruck-notice-title">Solo venta presencial — a pasos de nuestra cervecería</strong>
+            <p id="foodtruck-notice-detail"></p>
+          </div>
+          <button type="button" class="btn-outline btn-sm" id="foodtruck-map-shortcut">Ver pin en mapa</button>
+        </div>
+
+        <!-- Categorías de la carta -->
+        <div class="menu-categories" id="foodtruck-menu">
+          <!-- Renderizado por app.js -->
+        </div>
+
+        <!-- Pie informativo del Foodtruck -->
+        <div class="info-strip" id="foodtruck-info-strip">
+          <!-- Renderizado por app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página sobrio -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Anchimallén-Koo</strong> · Agua de Duende · Cerveza Artesanal
+        <p class="footer-meta">Camino Internacional s/n · Galpón Gastronómico Puerto Fuy &amp; Neltume</p>
+      </div>
+      <div class="footer-links">
+        <a id="footer-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        <a id="footer-instagram" href="#" target="_blank" rel="noopener">Instagram</a>
+        <a id="footer-email" href="#">Correo</a>
+        <span class="footer-age">Consumo responsable · +18</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Navegación inferior fija para móviles -->
+  <nav class="bottom-nav" aria-label="Navegación móvil">
+    <button type="button" class="bottom-nav-btn is-active" data-nav="inicio">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+      </svg>
+      <span>Inicio</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="cervezas">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 7h10v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V7z"/>
+        <path d="M15 9h2.5a2.5 2.5 0 0 1 0 5H15"/>
+        <path d="M7 7a2.5 2.5 0 0 1 2.2-3.5A3 3 0 0 1 14 4.5 2 2 0 0 1 15 7"/>
+      </svg>
+      <span>Cervezas</span>
+      <span class="bottom-badge" id="bottom-cart-badge" hidden>0</span>
+    </button>
+    <button type="button" class="bottom-nav-btn" data-nav="foodtruck">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 15h18"/>
+        <path d="M5 15v-3a7 7 0 0 1 14 0v3"/>
+        <path d="M12 5V3"/>
+        <path d="M4 18h16"/>
+      </svg>
+      <span>Foodtruck</span>
+    </button>
+  </nav>
+
+  <!-- Toast liviano para feedback (ej. coordenadas copiadas) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
