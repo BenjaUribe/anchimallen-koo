@@ -33,12 +33,6 @@
         </button>
         <button type="button" class="nav-link" data-nav="foodtruck">Foodtruck</button>
       </nav>
-
-      <!-- Pill de estado rápido -->
-      <div class="topbar-status" id="topbar-status" aria-live="polite">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span class="status-text">Cargando…</span>
-      </div>
     </div>
   </header>
 
@@ -79,8 +73,8 @@
 
             <div class="season-switcher" role="group" aria-label="Ver horario por temporada">
               <span class="season-switcher-label">Temporada:</span>
-              <button type="button" class="season-btn" data-season="verano">☀ Verano</button>
-              <button type="button" class="season-btn" data-season="invierno">❄ Invierno</button>
+              <button type="button" class="season-btn" data-season="alta">☀ Temporada Alta</button>
+              <button type="button" class="season-btn" data-season="regular">🌲 Resto del año</button>
             </div>
           </aside>
         </div>
@@ -99,7 +93,7 @@
               </span>
               <span class="quick-body">
                 <strong>Cervezas &amp; Pre-pedido</strong>
-                <span>Rubia, Ámbar, Porter y packs directo a WhatsApp</span>
+                <span>Rubia, Ámbar, Ámbar Miel y Porter · Retiro o delivery</span>
               </span>
               <span class="quick-arrow" aria-hidden="true">→</span>
             </button>
@@ -193,8 +187,24 @@
         </div>
 
         <div class="catalog-layout">
-          <div class="beer-list" id="beer-list">
-            <!-- Renderizado por app.js -->
+          <div class="catalog-main">
+            <div class="beer-list" id="beer-list">
+              <!-- Renderizado por app.js -->
+            </div>
+
+            <!-- Formatos para servir en el local -->
+            <section class="serve-card" aria-labelledby="serve-title">
+              <div class="serve-head">
+                <div>
+                  <p class="section-kicker">Consumo en local · Galpón Gastronómico</p>
+                  <h2 id="serve-title">Formatos para servir</h2>
+                </div>
+                <span class="badge badge--forest">En barra / mesa</span>
+              </div>
+              <div class="serve-grid" id="serve-grid">
+                <!-- Renderizado por app.js -->
+              </div>
+            </section>
           </div>
 
           <!-- Panel de Pre-pedido -->
@@ -210,6 +220,7 @@
 
             <div class="order-section">
               <p class="order-label">Modalidad de entrega</p>
+              <p class="delivery-hours-note" id="delivery-hours-note"></p>
               <div class="delivery-options" id="delivery-options" role="radiogroup" aria-label="Modalidad de entrega">
                 <!-- Renderizado por app.js -->
               </div>
@@ -275,6 +286,29 @@
             <p id="foodtruck-notice-detail"></p>
           </div>
           <button type="button" class="btn-outline btn-sm" id="foodtruck-map-shortcut">Ver pin en mapa</button>
+        </div>
+
+        <!-- Aviso de compra y retiro de cerveza -->
+        <div class="ft-beer-banner" role="note" aria-label="Dónde comprar cerveza">
+          <div class="presencial-body">
+            <strong id="foodtruck-beer-title">Compra de cerveza solo en el Punto de Venta</strong>
+            <p id="foodtruck-beer-detail"></p>
+          </div>
+          <div class="ft-beer-actions">
+            <button type="button" class="btn-primary btn-sm" data-nav="cervezas">Ver cervezas</button>
+            <button type="button" class="btn-outline btn-sm" id="ft-go-venta-btn">Ver Punto de Venta</button>
+          </div>
+        </div>
+
+        <!-- Horario de temporada del Foodtruck y aviso de carta en actualización -->
+        <div class="ft-schedule-card" id="foodtruck-schedule-card">
+          <strong>Horario de atención del Food Truck</strong>
+          <p id="foodtruck-season-hours"></p>
+        </div>
+
+        <div class="menu-pending-box" id="foodtruck-pending-box">
+          <strong>Precios disponibles directamente en el local</strong>
+          <p id="foodtruck-pending-text"></p>
         </div>
 
         <!-- Categorías de la carta -->

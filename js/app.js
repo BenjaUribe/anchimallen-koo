@@ -81,17 +81,13 @@
   }
 
   function detectarTemporadaInicial() {
-    if (DATA.temporadaConfig === "verano" || DATA.temporadaConfig === "invierno") {
+    if (DATA.temporadaConfig === "alta" || DATA.temporadaConfig === "regular") {
       return DATA.temporadaConfig;
     }
-    const { month, day } = obtenerFechaChile();
-    // Temporada Verano en sur de Chile: 15 de diciembre al 15 de marzo
-    const esVerano =
-      (month === 12 && day >= 15) ||
-      month === 1 ||
-      month === 2 ||
-      (month === 3 && day <= 15);
-    return esVerano ? "verano" : "invierno";
+    const { month } = obtenerFechaChile();
+    // Temporada Alta: Enero (1), Febrero (2), Marzo (3) y Julio (7)
+    const mesesAlta = DATA.temporadas.alta.meses || [1, 2, 3, 7];
+    return mesesAlta.includes(month) ? "alta" : "regular";
   }
 
   function horaAMinutos(hhmm) {
@@ -99,8 +95,12 @@
     return h * 60 + m;
   }
 
+  function formatearHoraVisible(hhmm) {
+    return hhmm === "24:00" ? "00:00" : hhmm;
+  }
+
   function evaluarEstadoActual(temporadaId) {
-    const temp = DATA.temporadas[temporadaId];
+    const temp = DATA.temporadas[temporadaId] || DATA.temporadas.alta;
     const chile = obtenerFechaChile();
     const horarioHoy = temp.horarios[chile.dayOfWeek];
     const nombreDia = DIAS_SEMANA[chile.dayOfWeek];
@@ -121,7 +121,7 @@
     return {
       abierto,
       textoCorto: abierto ? "Abierto ahora" : "Cerrado ahora",
-      textoHoy: `Hoy ${nombreDia}: ${horarioHoy.abre} – ${horarioHoy.cierra} hrs`,
+      textoHoy: `Hoy ${nombreDia}: ${formatearHoraVisible(horarioHoy.abre)} – ${formatearHoraVisible(horarioHoy.cierra)} hrs`,
       temporada: temp
     };
   }
@@ -182,17 +182,7 @@
   // =========================================================================
   function renderEstado() {
     const info = evaluarEstadoActual(state.temporada);
-    const esInvierno = state.temporada === "invierno";
-
-    // Topbar pill
-    const topbarStatus = document.getElementById("topbar-status");
-    if (topbarStatus) {
-      topbarStatus.classList.toggle("is-open", info.abierto);
-      topbarStatus.classList.toggle("is-closed", !info.abierto);
-      topbarStatus.querySelector(".status-text").textContent = info.abierto
-        ? "Abierto"
-        : "Cerrado";
-    }
+    const esRegular = state.temporada === "regular";
 
     // Status card en Inicio
     const livePill = document.getElementById("live-status-pill");
@@ -210,7 +200,7 @@
 
     if (seasonTag) {
       seasonTag.textContent = `${info.temporada.etiqueta} · ${info.temporada.periodo}`;
-      seasonTag.classList.toggle("is-winter", esInvierno);
+      seasonTag.classList.toggle("is-winter", esRegular);
     }
 
     if (todayEl) todayEl.textContent = info.textoHoy;
@@ -461,10 +451,14 @@
           })
           .join("");
 
+        const visualHtml = beer.imagen
+          ? `<img src="${escapeHTML(beer.imagen)}" alt="Sello ${escapeHTML(beer.nombre)}" class="beer-icon-img" width="76" height="76" loading="lazy" decoding="async">`
+          : `<div class="beer-swatch" style="background:${escapeHTML(beer.colorHex)}; border-color:${escapeHTML(beer.colorBorde)};" aria-hidden="true"></div>`;
+
         return `
           <article class="beer-card">
             <div class="beer-top">
-              <div class="beer-swatch" style="background:${escapeHTML(beer.colorHex)}; border-color:${escapeHTML(beer.colorBorde)};" aria-hidden="true"></div>
+              ${visualHtml}
               <div class="beer-info">
                 <div class="beer-title-row">
                   <h2>${escapeHTML(beer.nombre)}</h2>
@@ -473,9 +467,8 @@
                 <div class="beer-specs">
                   <span>${escapeHTML(beer.estilo)}</span>
                   <span>·</span>
-                  <span>${escapeHTML(beer.abv)}</span>
-                  <span>·</span>
-                  <span>${escapeHTML(beer.ibu)}</span>
+                  <span>${escapeHTML(beer.abv)} alc.</span>
+                  ${beer.ibu ? `<span>·</span><span>${escapeHTML(beer.ibu)}</span>` : ""}
                 </div>
                 <p class="beer-desc">${escapeHTML(beer.descripcion)}</p>
               </div>
@@ -487,7 +480,29 @@
       .join("");
   }
 
+  function renderParaServir() {
+    const grid = document.getElementById("serve-grid");
+    if (!grid || !DATA.formatosParaServir) return;
+
+    grid.innerHTML = DATA.formatosParaServir
+      .map(
+        (fmt) => `
+        <div class="serve-item">
+          <strong>${escapeHTML(fmt.nombre)}</strong>
+          <span>${escapeHTML(fmt.nota)}</span>
+          <span class="serve-price">${formatCLP(fmt.precio)}</span>
+        </div>
+      `
+      )
+      .join("");
+  }
+
   function renderModalidadesEntrega() {
+    const hoursEl = document.getElementById("delivery-hours-note");
+    if (hoursEl && DATA.deliveryHorarioTexto) {
+      hoursEl.textContent = "Horario delivery: " + DATA.deliveryHorarioTexto;
+    }
+
     const container = document.getElementById("delivery-options");
     if (!container) return;
 
@@ -505,6 +520,13 @@
         `;
       })
       .join("");
+  }
+
+  function obtenerEntregaActiva() {
+    return (
+      DATA.modalidadesEntrega.find((m) => m.id === state.entregaId) ||
+      DATA.modalidadesEntrega[0]
+    );
   }
 
   function obtenerItemsCarrito() {
@@ -530,8 +552,11 @@
 
   function actualizarResumenPedido() {
     const items = obtenerItemsCarrito();
+    const entrega = obtenerEntregaActiva();
     const totalUnidades = items.reduce((acc, it) => acc + it.cantidad, 0);
-    const totalCLP = items.reduce((acc, it) => acc + it.subtotal, 0);
+    const subtotalCervezas = items.reduce((acc, it) => acc + it.subtotal, 0);
+    const recargoEnvio = items.length > 0 ? Number(entrega.recargo || 0) : 0;
+    const totalCLP = subtotalCervezas + recargoEnvio;
 
     const itemsContainer = document.getElementById("order-items-container");
     const totalEl = document.getElementById("order-total");
@@ -546,7 +571,7 @@
           </p>
         `;
       } else {
-        itemsContainer.innerHTML = items
+        const linesHtml = items
           .map(
             (it) => `
             <div class="order-line">
@@ -556,6 +581,11 @@
           `
           )
           .join("");
+        const recargoHtml =
+          recargoEnvio > 0
+            ? `<div class="order-line"><span>Recargo delivery (Choshuenco)</span><span>${formatCLP(recargoEnvio)}</span></div>`
+            : "";
+        itemsContainer.innerHTML = linesHtml + recargoHtml;
       }
     }
 
@@ -583,8 +613,10 @@
 
     if (typeof totalUnidades !== "number") {
       const items = obtenerItemsCarrito();
+      const entrega = obtenerEntregaActiva();
       totalUnidades = items.reduce((acc, it) => acc + it.cantidad, 0);
-      totalCLP = items.reduce((acc, it) => acc + it.subtotal, 0);
+      const subtotal = items.reduce((acc, it) => acc + it.subtotal, 0);
+      totalCLP = subtotal + (items.length > 0 ? Number(entrega.recargo || 0) : 0);
     }
 
     const mostrar = state.vistaActiva === "cervezas" && totalUnidades > 0;
@@ -620,9 +652,7 @@
 
   function construirUrlWhatsAppPedido() {
     const items = obtenerItemsCarrito();
-    const entrega =
-      DATA.modalidadesEntrega.find((m) => m.id === state.entregaId) ||
-      DATA.modalidadesEntrega[0];
+    const entrega = obtenerEntregaActiva();
     const nombre = (document.getElementById("customer-name")?.value || "").trim();
     const nota = (document.getElementById("customer-note")?.value || "").trim();
 
@@ -632,7 +662,9 @@
       lineas.push("Hola Anchimallén-Koo! Quiero consultar por disponibilidad de cervezas.");
       lineas.push(`Modalidad: ${entrega.etiqueta}`);
     } else {
-      const totalCLP = items.reduce((acc, it) => acc + it.subtotal, 0);
+      const subtotal = items.reduce((acc, it) => acc + it.subtotal, 0);
+      const recargo = Number(entrega.recargo || 0);
+      const totalCLP = subtotal + recargo;
       lineas.push("Hola Anchimallén-Koo! Quiero hacer este pre-pedido / consulta:");
       lineas.push("");
       items.forEach((it) => {
@@ -640,6 +672,9 @@
           `• ${it.cantidad}x ${it.beerNombre} (${it.formatoEtiqueta}) — ${formatCLP(it.subtotal)}`
         );
       });
+      if (recargo > 0) {
+        lineas.push(`• Recargo delivery: ${formatCLP(recargo)}`);
+      }
       lineas.push("");
       lineas.push(`Total referencial: ${formatCLP(totalCLP)}`);
       lineas.push(`Entrega: ${entrega.etiqueta}`);
@@ -658,15 +693,43 @@
   function renderFoodtruck() {
     const titleEl = document.getElementById("foodtruck-notice-title");
     const detailEl = document.getElementById("foodtruck-notice-detail");
+    const beerTitleEl = document.getElementById("foodtruck-beer-title");
+    const beerDetailEl = document.getElementById("foodtruck-beer-detail");
+    const seasonHoursEl = document.getElementById("foodtruck-season-hours");
+    const pendingBox = document.getElementById("foodtruck-pending-box");
+    const pendingText = document.getElementById("foodtruck-pending-text");
     const menuEl = document.getElementById("foodtruck-menu");
 
     if (titleEl) titleEl.textContent = DATA.foodtruck.avisoTitulo;
     if (detailEl) detailEl.textContent = DATA.foodtruck.avisoDetalle;
+    if (beerTitleEl && DATA.foodtruck.avisoCervezaTitulo) {
+      beerTitleEl.textContent = DATA.foodtruck.avisoCervezaTitulo;
+    }
+    if (beerDetailEl && DATA.foodtruck.avisoCervezaDetalle) {
+      beerDetailEl.textContent = DATA.foodtruck.avisoCervezaDetalle;
+    }
+    if (seasonHoursEl) seasonHoursEl.textContent = DATA.foodtruck.horarioTemporada || "";
+
+    if (pendingBox && pendingText) {
+      const avisoTexto = DATA.foodtruck.avisoPrecios || DATA.foodtruck.cartaComidaPendiente;
+      if (avisoTexto) {
+        pendingText.textContent = avisoTexto;
+        pendingBox.hidden = false;
+      } else {
+        pendingBox.hidden = true;
+      }
+    }
 
     if (menuEl) {
-      menuEl.innerHTML = DATA.foodtruck.categorias
-        .map(
-          (cat) => `
+      const categorias = DATA.foodtruck.categorias || [];
+      if (categorias.length === 0) {
+        menuEl.innerHTML = "";
+        menuEl.hidden = true;
+      } else {
+        menuEl.hidden = false;
+        menuEl.innerHTML = categorias
+          .map(
+            (cat) => `
           <section class="menu-category">
             <h2>${escapeHTML(cat.nombre)}</h2>
             <div class="menu-items">
@@ -679,9 +742,9 @@
                       <strong>${escapeHTML(item.nombre)}</strong>
                       ${item.etiqueta ? `<span class="badge">${escapeHTML(item.etiqueta)}</span>` : ""}
                     </div>
-                    <p>${escapeHTML(item.descripcion)}</p>
+                    ${item.descripcion ? `<p>${escapeHTML(item.descripcion)}</p>` : ""}
                   </div>
-                  <span class="menu-price">${formatCLP(item.precio)}</span>
+                  ${typeof item.precio === "number" ? `<span class="menu-price">${formatCLP(item.precio)}</span>` : ""}
                 </article>
               `
                 )
@@ -689,8 +752,9 @@
             </div>
           </section>
         `
-        )
-        .join("");
+          )
+          .join("");
+      }
     }
 
     renderFoodtruckInfoStrip();
@@ -699,9 +763,8 @@
   function renderFoodtruckInfoStrip() {
     const strip = document.getElementById("foodtruck-info-strip");
     if (!strip) return;
-    const temp = DATA.temporadas[state.temporada];
     strip.innerHTML = `
-      <span><strong>Horario (${escapeHTML(temp.etiqueta)}):</strong> ${escapeHTML(temp.resumenHorario)}</span>
+      <span><strong>Horario Food Truck:</strong> 14:00 – 00:00 hrs (Ene–Mar, vacaciones de invierno, 18 sep y feriados)</span>
       <span><strong>Medios de pago:</strong> ${escapeHTML(DATA.marca.mediosDePago.join(" · "))}</span>
     `;
   }
@@ -771,6 +834,7 @@
         if (e.target.name === "delivery-mode") {
           state.entregaId = e.target.value;
           renderModalidadesEntrega();
+          actualizarResumenPedido();
         }
       });
     }
@@ -821,6 +885,15 @@
       });
     }
 
+    // Atajo desde el banner de cerveza en Foodtruck directo al pin #1 (Punto de Venta)
+    const goVentaBtn = document.getElementById("ft-go-venta-btn");
+    if (goVentaBtn) {
+      goVentaBtn.addEventListener("click", () => {
+        cambiarVista("inicio", { scrollToId: "como-llegar" });
+        setTimeout(() => renderPinActivo("venta", { enfocarMapa: true }), 120);
+      });
+    }
+
     // Sincronizar cambios de hash del navegador
     window.addEventListener("hashchange", () => {
       const hash = window.location.hash.replace("#", "");
@@ -837,6 +910,7 @@
     initLeafletMap();
     renderPinActivo("venta", { enfocarMapa: false });
     renderCatalogo();
+    renderParaServir();
     renderModalidadesEntrega();
     actualizarResumenPedido();
     renderFoodtruck();

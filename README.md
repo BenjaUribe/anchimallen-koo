@@ -24,8 +24,8 @@ anchimallen-koo/
 ## Funcionalidades actuales
 
 1. **Inicio / Hub**
-   - Estado en vivo (**Abierto / Cerrado**) según la hora de Chile (`America/Santiago`).
-   - Selector de temporada (**Modo Verano** / **Modo Invierno**) con detección automática por fecha.
+   - Estado en vivo (**Abierto / Cerrado**) del Galpón Gastronómico según la hora de Chile (`America/Santiago`).
+   - Selector de temporada con detección automática: **Temporada Alta** (*Enero, Febrero, Marzo y Julio*: `11:30 – 00:00`) y **Resto del año** (`12:00 – 22:00`).
    - Accesos rápidos a **Cervezas & Pre-pedido**, **Carta del Foodtruck** y **Cómo llegar**.
    - **Mapa interactivo con Leaflet** (sin API key):
      - Vista **Satelital** por defecto (*Esri World Imagery* + etiquetas).
@@ -33,12 +33,16 @@ anchimallen-koo/
      - Botón **Ver ambos** que encuadra los 2 pines unidos por una línea referencial (~110 m).
      - Enlaces directos a **Google Maps**, **Waze** y copia rápida de coordenadas.
 2. **Catálogo de Cervezas + Pre-pedido**
-   - Variedades base (**Rubia Lager**, **Ámbar**, **Negra Porter** y **Pack Degustación Sur**).
-   - Selector de cantidades por formato y modalidad de entrega.
+   - 4 variedades oficiales: **Rubia (4,5°)**, **Ámbar (5,0°)**, **Ámbar Miel (5,0°)** y **Porter Negra (5,8°)**.
+   - Formatos **para llevar** con precios oficiales: Botella 330 cc (`$3.000`), Caja 4 × 330 cc (`$10.000`), Growler 1 L (`$10.000`) y Growler 1,9 L (`$15.000`).
+   - Bloque **para servir en local**: Chop 330 cc (`$3.000`), Chop 590 cc (`$4.000`), Vaso 645 cc (`$5.000`), Pitcher 1,7 L (`$10.000`) y Dispensador 3 L (`$20.000`).
+   - **Delivery** (Dom–Jue `20:00–00:00` · Vie–Sáb `20:00–02:00`): gratis en Puerto Fuy y extendido hasta Choshuenco (`+$3.000` sumado automáticamente al total).
    - Botón **Pedir / Consultar por WhatsApp** que abre `wa.me/56947334188` con el resumen listo para enviar.
 3. **Carta del Foodtruck**
    - Aviso destacado: **"Solo venta presencial — a pasos de nuestra cervecería"** con acceso directo al pin #2 del mapa.
-   - Carta organizada por categorías con precios y medios de pago.
+   - Horario oficial: `14:00 – 00:00 hrs` en Enero, Febrero, Marzo, vacaciones de invierno, 18 de septiembre y fines de semana largos.
+   - Aviso de compra de cerveza en el **Punto de Venta (Galpón Gastronómico)** para retirar y consumir tanto en el Food Truck como en el Punto de Venta.
+   - Listado completo de comidas, pizzas, fajitas, sushi al paso y bebestibles **sin precios publicados** (con aviso para consultar valores directamente en el local).
 
 ## Ubicaciones configuradas
 
@@ -65,17 +69,13 @@ anchimallen-koo/
 Todo el contenido editable está centralizado en `js/data.js`:
 
 - **`marca`**: nombre, lema (`Agua de Duende`), WhatsApp (`56947334188`), correo (`anchimallenkoo2021@gmail.com`), Instagram (`@anchimallen_koo`) y medios de pago.
-- **`temporadaConfig`**: `"auto"` (detecta verano/invierno según fecha en Chile), `"verano"` o `"invierno"`.
+- **`temporadaConfig`**: `"auto"` (detecta Temporada Alta en Ene–Mar y Jul, o Resto del año según fecha en Chile), `"alta"` o `"regular"`.
 - **`temporadas`**: días y horarios de atención de cada temporada.
 - **`ubicaciones`**: coordenadas `lat`/`lng`, textos y enlaces de Google Maps para ambos pines.
 - **`cervezas`**, **`modalidadesEntrega`** y **`foodtruck`**: variedades, formatos, delivery, platos y precios en CLP.
 
 ## Pendientes por confirmar
 
-- Listado definitivo de cervezas, formatos y precios en CLP.
-- Modalidades, cobertura y valores de delivery / envíos.
-- Carta definitiva y precios del **Foodtruck**.
-- Horarios oficiales definitivos de Verano e Invierno.
 - Pin oficial en Google Maps de `Anchimallen_koo food truck` (actualmente referencial).
 - *(Opcional)* Lista de cabañas/emprendimientos aliados si se decide retomar una sección de red local.
 

@@ -1,6 +1,6 @@
 /**
  * Configuración central de Anchimallén-Koo
- * Edita este archivo para actualizar horarios, temporada, precios, carta y aliados
+ * Edita este archivo para actualizar horarios, temporada, precios, carta y delivery
  * sin tocar el diseño ni la lógica de la aplicación.
  */
 window.ANCHIMALLEN_DATA = {
@@ -8,7 +8,7 @@ window.ANCHIMALLEN_DATA = {
     nombre: "Anchimallén-Koo",
     lema: "Agua de Duende",
     subtitulo: "Cerveza Artesanal · Puerto Fuy & Neltume",
-    ubicacionCorta: "Camino Internacional s/n · Neltume & Puerto Fuy",
+    ubicacionCorta: "Galpón Gastronómico · Camino Internacional s/n, Puerto Fuy",
     historiaCorta:
       "Con más de 3 años de trayectoria como cerveceros artesanales, elaboramos nuestra cerveza con agua de vertiente natural y la mejor calidad en insumos y lúpulos.",
     whatsappNumero: "56947334188", // Formato internacional sin + ni espacios
@@ -20,46 +20,50 @@ window.ANCHIMALLEN_DATA = {
   },
 
   /**
-   * Control de temporada:
-   * - "auto": detecta Verano (15 dic – 15 mar) o Invierno (resto del año) según fecha local de Chile.
-   * - "verano": fuerza modo Verano.
-   * - "invierno": fuerza modo Invierno.
+   * Control de temporada del Punto de Venta (Galpón Gastronómico):
+   * - "auto": detecta Temporada Alta (Enero, Febrero, Marzo y Julio) o Resto del año según fecha en Chile.
+   * - "alta": fuerza Temporada Alta.
+   * - "regular": fuerza Resto del año.
    */
   temporadaConfig: "auto",
 
   temporadas: {
-    verano: {
-      id: "verano",
-      etiqueta: "Modo Verano",
-      periodo: "Diciembre a Marzo",
-      nota: "Horario extendido de temporada alta. Cervecería y Foodtruck abiertos todos los días.",
+    alta: {
+      id: "alta",
+      etiqueta: "Temporada Alta",
+      periodo: "Enero, Febrero, Marzo y Julio",
+      meses: [1, 2, 3, 7],
+      nota: "Galpón Gastronómico abierto todos los días en horario extendido. Food Truck activo de 14:00 a 00:00 hrs.",
       horarios: {
-        // 0 = Domingo, 1 = Lunes ... 6 = Sábado. null = Cerrado.
+        // 0 = Domingo, 1 = Lunes ... 6 = Sábado. "24:00" = medianoche (00:00).
+        0: { abre: "11:30", cierra: "24:00" },
+        1: { abre: "11:30", cierra: "24:00" },
+        2: { abre: "11:30", cierra: "24:00" },
+        3: { abre: "11:30", cierra: "24:00" },
+        4: { abre: "11:30", cierra: "24:00" },
+        5: { abre: "11:30", cierra: "24:00" },
+        6: { abre: "11:30", cierra: "24:00" }
+      },
+      resumenHorario: "Galpón Gastronómico: Todos los días 11:30 – 00:00 hrs",
+      foodtruckActivo: true
+    },
+    regular: {
+      id: "regular",
+      etiqueta: "Resto del año",
+      periodo: "Abril–Junio y Agosto–Diciembre",
+      meses: [4, 5, 6, 8, 9, 10, 11, 12],
+      nota: "Galpón Gastronómico abierto todos los días. Food Truck abre solo en feriados, fines de semana largos y 18 de septiembre (14:00 a 00:00 hrs).",
+      horarios: {
         0: { abre: "12:00", cierra: "22:00" },
         1: { abre: "12:00", cierra: "22:00" },
         2: { abre: "12:00", cierra: "22:00" },
         3: { abre: "12:00", cierra: "22:00" },
-        4: { abre: "12:00", cierra: "22:30" },
-        5: { abre: "12:00", cierra: "23:00" },
-        6: { abre: "12:00", cierra: "23:00" }
+        4: { abre: "12:00", cierra: "22:00" },
+        5: { abre: "12:00", cierra: "22:00" },
+        6: { abre: "12:00", cierra: "22:00" }
       },
-      resumenHorario: "Lun a Jue 12:00–22:00 · Vie a Dom 12:00–23:00"
-    },
-    invierno: {
-      id: "invierno",
-      etiqueta: "Modo Invierno",
-      periodo: "Abril a Noviembre",
-      nota: "Horario de temporada baja en cordillera. Retiros y envíos de miércoles a domingo.",
-      horarios: {
-        0: { abre: "13:00", cierra: "19:30" },
-        1: null,
-        2: null,
-        3: { abre: "15:00", cierra: "20:00" },
-        4: { abre: "15:00", cierra: "20:00" },
-        5: { abre: "13:00", cierra: "21:00" },
-        6: { abre: "13:00", cierra: "21:00" }
-      },
-      resumenHorario: "Mié y Jue 15:00–20:00 · Vie a Dom 13:00–21:00 (Lun y Mar cerrado)"
+      resumenHorario: "Galpón Gastronómico: Todos los días 12:00 – 22:00 hrs",
+      foodtruckActivo: false
     }
   },
 
@@ -70,23 +74,23 @@ window.ANCHIMALLEN_DATA = {
     {
       id: "venta",
       tipo: "Punto de Venta",
-      nombre: "Cervecería Anchimallén-Koo",
-      badge: "Botellas, packs y retiros",
-      direccion: "Camino Internacional Puerto Fuy s/n · Sector Puerto Fuy / Neltume",
-      referencia: "Planta cervecera y punto de venta directa sobre la ruta principal.",
-      distanciaNota: "A ~110 metros (1–2 min caminando) del food truck.",
+      nombre: "Galpón Gastronómico · Anchimallén-Koo",
+      badge: "Para servir, llevar y retiros",
+      direccion: "Galpón Gastronómico · Camino Internacional Puerto Fuy s/n",
+      referencia: "Punto de venta oficial. Temporada alta (Ene–Mar y Jul) 11:30–00:00 · Resto del año 12:00–22:00.",
+      distanciaNota: "A ~110 metros (1–2 min caminando) de Anchimallen_koo food truck.",
       lat: -39.872448,
       lng: -71.8916098,
       googleMapsUrl: "https://maps.app.goo.gl/mysHQdsvpKsmWyR98"
     },
     {
       id: "foodtruck",
-      tipo: "Foodtruck",
+      tipo: "Food Truck",
       nombre: "Anchimallen_koo food truck",
       badge: "Solo venta presencial",
       direccion: "Ubicación referencial · a pasos de nuestra cervecería, Puerto Fuy",
-      referencia: "Cocina al paso y schop recién tirado. (Pin oficial en creación en Google Maps).",
-      distanciaNota: "A ~110 metros (1–2 min caminando) desde la cervecería.",
+      referencia: "La cerveza se compra y retira en el Galpón Gastronómico. Atiende 14:00–00:00 hrs en Ene–Mar, vacaciones de invierno, 18 de septiembre y fines de semana largos.",
+      distanciaNota: "A ~110 metros (1–2 min caminando) desde el Galpón Gastronómico.",
       lat: -39.872972,
       lng: -71.890500,
       googleMapsUrl: "https://maps.app.goo.gl/eoFxZkiDhWB8EM2V6"
@@ -94,170 +98,198 @@ window.ANCHIMALLEN_DATA = {
   ],
 
   /**
-   * Catálogo de Cervezas
-   * Precios en pesos chilenos (CLP) editables.
+   * 4 Variedades oficiales de Cerveza (Formatos PARA LLEVAR / Pre-pedido)
+   * Precios reales en pesos chilenos (CLP).
    */
   cervezas: [
     {
-      id: "rubia-lager",
-      nombre: "Rubia Lager",
-      estilo: "Craft Lager",
+      id: "rubia",
+      nombre: "Rubia",
+      estilo: "Lager Artesanal",
+      imagen: "assets/img/cerveza-rubia-180.png",
       colorHex: "#E8A322",
       colorBorde: "#B8780E",
-      abv: "4,8%",
-      ibu: "18 IBU",
+      abv: "4,5°",
       destacada: "Elegida en verano",
-      descripcion: "Preparada con los mejores granos para una sensación fresca y liviana. Muy elegida especialmente en temporada de verano.",
+      descripcion: "Preparada con los mejores granos para una sensación fresca y liviana. Muy elegida especialmente en verano.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc", precio: 3000 },
-        { id: "pack-6", etiqueta: "Pack 6 × 330 cc", precio: 16500 },
-        { id: "growler-1l", etiqueta: "Recarga / Botella 1 L", precio: 6500 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
+        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
       ]
     },
     {
       id: "ambar",
       nombre: "Ámbar",
       estilo: "Amber Ale",
+      imagen: "assets/img/cerveza-ambar-180.png",
       colorHex: "#C75A16",
       colorBorde: "#8E3A0A",
-      abv: "5,4%",
-      ibu: "26 IBU",
+      abv: "5,0°",
       destacada: "La favorita de todos",
-      descripcion: "Nuestra cerveza ámbar es la favorita de todos: una cerveza que no puedes dejar de probar si visitas nuestra planta cervecera.",
+      descripcion: "Nuestra cerveza ámbar es la favorita de todos: equilibrada, con carácter y perfecta para conocer nuestra planta.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc", precio: 3200 },
-        { id: "pack-6", etiqueta: "Pack 6 × 330 cc", precio: 17500 },
-        { id: "growler-1l", etiqueta: "Recarga / Botella 1 L", precio: 7000 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
+        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
       ]
     },
     {
-      id: "negra-porter",
-      nombre: "Negra Porter",
-      estilo: "Robust Porter",
+      id: "ambar-miel",
+      nombre: "Ámbar Miel",
+      estilo: "Honey Amber",
+      imagen: "assets/img/cerveza-ambar-180.png",
+      colorHex: "#D98A1A",
+      colorBorde: "#9C5E0B",
+      abv: "5,0°",
+      destacada: "Con toque de miel",
+      descripcion: "Base ámbar suave y aromática con un delicado toque de miel natural del sur, de final redondo y fácil de tomar.",
+      formatos: [
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
+        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
+      ]
+    },
+    {
+      id: "porter",
+      nombre: "Porter (Negra)",
+      estilo: "Negra Porter",
+      imagen: "assets/img/cerveza-porter-180.png",
       colorHex: "#2E1C12",
       colorBorde: "#170D08",
-      abv: "6,0%",
-      ibu: "28 IBU",
+      abv: "5,8°",
       destacada: "Elegida en invierno",
-      descripcion: "Cerveza muy intensa, no muy amarga pero con mucho cuerpo. La más elegida en los días fríos de invierno.",
+      descripcion: "Cerveza negra muy intensa, no muy amarga pero con mucho cuerpo. La más elegida para los días fríos.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc", precio: 3500 },
-        { id: "pack-6", etiqueta: "Pack 6 × 330 cc", precio: 19000 },
-        { id: "growler-1l", etiqueta: "Recarga / Botella 1 L", precio: 7500 }
-      ]
-    },
-    {
-      id: "pack-degustacion",
-      nombre: "Pack Degustación Sur",
-      estilo: "Mixto 6 botellas",
-      colorHex: "#234E3C",
-      colorBorde: "#173528",
-      abv: "Variado",
-      ibu: "3 estilos",
-      destacada: "Para llevar",
-      descripcion: "2 Rubia Lager + 2 Ámbar + 2 Negra Porter (330 cc). Perfecto para llevar a la cabaña o regalar.",
-      formatos: [
-        { id: "mix-6", etiqueta: "Caja 6 × 330 cc", precio: 18000 },
-        { id: "mix-12", etiqueta: "Caja 12 × 330 cc", precio: 34000 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
+        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
       ]
     }
   ],
 
   /**
-   * Modalidades de entrega para el pre-pedido
+   * Formatos PARA SERVIR en local (Galpón Gastronómico)
    */
+  formatosParaServir: [
+    { nombre: "Chop 330 cc", precio: 3000, nota: "Individual" },
+    { nombre: "Chop 590 cc", precio: 4000, nota: "Grande" },
+    { nombre: "Vaso 645 cc", precio: 5000, nota: "Extra grande" },
+    { nombre: "Pitcher 1,7 L", precio: 10000, nota: "Para compartir" },
+    { nombre: "Dispensador 3 L", precio: 20000, nota: "Para mesa / grupo" }
+  ],
+
+  /**
+   * Modalidades de entrega y horarios reales de delivery
+   */
+  deliveryHorarioTexto: "Dom a Jue 20:00–00:00 hrs · Vie y Sáb 20:00–02:00 hrs",
   modalidadesEntrega: [
     {
       id: "retiro",
-      etiqueta: "Retiro en Punto de Venta",
-      detalle: "Sin costo adicional · Neltume / Puerto Fuy"
+      etiqueta: "Retiro en Galpón Gastronómico (Puerto Fuy)",
+      detalle: "Gratis · En horario de atención del punto de venta",
+      recargo: 0
     },
     {
-      id: "delivery-local",
-      etiqueta: "Delivery en Neltume / Cabañas",
-      detalle: "Coordinamos hora y recargo según sector"
+      id: "delivery-puerto-fuy",
+      etiqueta: "Delivery en Puerto Fuy (Gratis)",
+      detalle: "Sin recargo · Dom–Jue 20:00–00:00 · Vie–Sáb 20:00–02:00",
+      recargo: 0
     },
     {
-      id: "envio-regional",
-      etiqueta: "Envío a Panguipulli / otras comunas",
-      detalle: "Despacho por pagar o coordinación directa"
+      id: "delivery-choshuenco",
+      etiqueta: "Delivery extendido hasta Choshuenco (+$3.000)",
+      detalle: "Recargo $3.000 · Dom–Jue 20:00–00:00 · Vie–Sáb 20:00–02:00",
+      recargo: 3000
     }
   ],
 
   /**
-   * Carta del Foodtruck (Solo venta presencial)
+   * Carta del Foodtruck (Solo venta presencial, sin precios publicados)
+   * Los valores deben consultarse directamente en el local.
    */
   foodtruck: {
     avisoTitulo: "Solo venta presencial — a pasos de nuestra cervecería",
-    avisoDetalle: "No realizamos despacho de comida caliente. Ven directo al patio cervecero y acompáñalo con schop frío.",
+    avisoDetalle: "No realizamos delivery de comida. Ven directo a Anchimallen_koo food truck en Puerto Fuy.",
+    avisoCervezaTitulo: "Compra de cerveza solo en el Punto de Venta",
+    avisoCervezaDetalle: "El Food Truck no vende cerveza directamente. Debes comprarla en el Punto de Venta (Galpón Gastronómico) e ir a retirarla para consumirla tanto en el Food Truck como en el mismo Punto de Venta.",
+    horarioTemporada: "Atiende de 14:00 a 00:00 hrs solo en Enero, Febrero, Marzo, vacaciones de invierno, 18 de septiembre y feriados / fines de semana largos.",
+    avisoPrecios: "Esta carta es solo informativa. Todos los valores deben ser consultados directamente en el local.",
     categorias: [
       {
-        nombre: "Sándwiches & Burgers",
+        nombre: "Sándwiches, Completos & Burgers",
         items: [
+          { nombre: "Completo Italiano", descripcion: "" },
+          { nombre: "Ass Italiano", descripcion: "" },
+          { nombre: "Churrasco Italiano", descripcion: "Tomate y palta." },
+          { nombre: "Barros Luco", descripcion: "" },
+          { nombre: "Ave Mayo", descripcion: "" },
           {
-            nombre: "Churrasco Cordillera",
-            descripcion: "Carne a la plancha, queso fundido, cebolla caramelizada en cerveza Ámbar y mayo casera en pan amasado.",
-            precio: 8900,
-            etiqueta: "Clásico"
-          },
-          {
-            nombre: "Burger Anchimallén",
-            descripcion: "Hamburguesa artesanal 180 g, cheddar, tocino ahumado, pepinillos y salsa de la casa.",
-            precio: 9200,
-            etiqueta: "Más pedido"
-          },
-          {
-            nombre: "Sándwich Bosque (Veggie)",
-            descripcion: "Champiñones salteados al romero, queso de campo, rúcula, tomate asado y pesto de cilantro.",
-            precio: 7900,
-            etiqueta: "Vegetariano"
+            nombre: "Hamburguesa Casera",
+            descripcion: "Italiana (tomate y palta) o Completa (queso cheddar, salsa BBQ, lechuga, tomate y palta).",
+            etiqueta: "Italiana / Completa"
           }
         ]
       },
       {
-        nombre: "Para Compartir",
+        nombre: "Fajitas, Quesadillas & Sushi al Paso",
         items: [
           {
-            nombre: "Papas Rústicas del Sur",
-            descripcion: "Papas con cáscara fritas al momento, merkén ahumado, cebollín y salsa de ajo.",
-            precio: 5500,
-            etiqueta: "Para 2"
+            nombre: "Fajitas",
+            descripcion: "Proteína a elección (Pollo, Salmón, Carne o Camarón) + vegetales (palta, lechuga, choclo, zanahoria, queso y tomate).",
+            etiqueta: "A elección"
+          },
+          { nombre: "Quesadillas", descripcion: "" },
+          { nombre: "Hand Roll", descripcion: "" },
+          { nombre: "Gohan", descripcion: "" }
+        ]
+      },
+      {
+        nombre: "Carta Pizza (Mediana)",
+        items: [
+          {
+            nombre: "Base Artesanal",
+            descripcion: "Masa artesanal con salsa de tomate y queso + 3 ingredientes a elección.",
+            etiqueta: "Mediana"
           },
           {
-            nombre: "Chorrillana Cervecera",
-            descripcion: "Cama de papas rústicas, carne salteada, cebolla caramelizada a la Porter y dos huevos fritos.",
-            precio: 13900,
-            etiqueta: "Para compartir"
+            nombre: "Proteínas a elección",
+            descripcion: "Pollo · Vacuno · Salame · Jamón · Chorizo."
           },
           {
-            nombre: "Empanadas de Queso Camarón / Pino (x2)",
-            descripcion: "Masa delgada dorada al momento. Consulta variedad disponible del día.",
-            precio: 4800,
-            etiqueta: "Del día"
+            nombre: "Vegetales a elección",
+            descripcion: "Choclo · Tomate · Pimentón · Aceituna · Cebolla."
+          },
+          {
+            nombre: "Extras disponibles",
+            descripcion: "Vegetales · Proteína · Doble queso · Camarones."
           }
         ]
       },
       {
-        nombre: "Schop & Sin Alcohol",
+        nombre: "Para Compartir & Ensaladas",
         items: [
-          {
-            nombre: "Schop 500 cc (Rubia, Ámbar o Porter)",
-            descripcion: "Tirado en frío directo de barril según disponibilidad del día.",
-            precio: 4500,
-            etiqueta: "Barril"
-          },
-          {
-            nombre: "Tabla Cata 3 × 200 cc",
-            descripcion: "Prueba nuestras tres variedades antes de elegir tu pinta o pack.",
-            precio: 5800,
-            etiqueta: "Recomendado"
-          },
-          {
-            nombre: "Limonada de Vertiente / Jugo Natural",
-            descripcion: "Menta fresca, jengibre o frutos del bosque de temporada.",
-            precio: 3200,
-            etiqueta: "Sin alcohol"
-          }
+          { nombre: "Papas Fritas", descripcion: "" },
+          { nombre: "Salchipapas", descripcion: "" },
+          { nombre: "Pichanga Grande", descripcion: "Ideal para compartir." },
+          { nombre: "Ensalada de Pollo", descripcion: "" },
+          { nombre: "Ensalada de Camarón o Pescado", descripcion: "" }
+        ]
+      },
+      {
+        nombre: "Bebestibles & Cafetería",
+        items: [
+          { nombre: "Bebidas en lata", descripcion: "" },
+          { nombre: "Bebidas de 1 ½ L", descripcion: "" },
+          { nombre: "Aguas con o sin gas", descripcion: "Formatos de 500 cc y 1 ½ L." },
+          { nombre: "Energéticas", descripcion: "" },
+          { nombre: "Granizados", descripcion: "" },
+          { nombre: "Café", descripcion: "" },
+          { nombre: "Té", descripcion: "" }
         ]
       }
     ]
