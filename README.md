@@ -19,7 +19,8 @@ anchimallen-koo/
 └── assets/
     └── img/
         ├── logo-240.png          # Logo optimizado usado en la web (48 KB)
-        └── logo-anchimallen.png  # Logo original en alta resolución (respaldo)
+        ├── logo-anchimallen.png  # Logo original en alta resolución (respaldo)
+        └── cerveza-galeria-*.jpg # Fotos de cerveza para la galería del catálogo
 ```
 
 ## Funcionalidades actuales
@@ -35,6 +36,7 @@ anchimallen-koo/
      - Enlaces directos a **Google Maps**, **Waze** y copia rápida de coordenadas.
 2. **Catálogo de Cervezas + Pre-pedido**
    - 4 variedades oficiales: **Rubia (4,5°)**, **Ámbar (5,0°)**, **Ámbar Miel (5,0°)** y **Porter Negra (5,8°)**.
+   - Galería adaptable con fotos de las cervezas servidas y del proceso en el Galpón Gastronómico.
    - Formatos **para llevar** con precios oficiales: Botella 330 cc (`$3.000`), Caja 4 × 330 cc (`$10.000`), Growler 1 L (`$10.000`) y Growler 1,9 L (`$15.000`).
    - Bloque **para servir en local**: Chop 330 cc (`$3.000`), Chop 590 cc (`$4.000`), Vaso 645 cc (`$5.000`), Pitcher 1,7 L (`$10.000`) y Dispensador 3 L (`$20.000`).
    - **Delivery** (Dom–Jue `20:00–00:00` · Vie–Sáb `20:00–02:00`): gratis en Puerto Fuy y extendido hasta Choshuenco (`+$3.000` sumado automáticamente al total).
