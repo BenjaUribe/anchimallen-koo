@@ -779,13 +779,15 @@
     const wa = document.getElementById("footer-whatsapp");
     if (wa) {
       wa.href = `https://wa.me/${DATA.marca.whatsappNumero}?text=${saludo}`;
-      wa.textContent = `WhatsApp (${DATA.marca.telefonoVisible})`;
+      const label = document.getElementById("footer-whatsapp-label");
+      if (label) label.textContent = `WhatsApp (${DATA.marca.telefonoVisible})`;
     }
     const waAlt = document.getElementById("footer-whatsapp-alt");
     if (waAlt) {
       if (DATA.marca.whatsappSecundario) {
         waAlt.href = `https://wa.me/${DATA.marca.whatsappSecundario}?text=${saludo}`;
-        waAlt.textContent = `WhatsApp 2 (${DATA.marca.telefonoSecundarioVisible})`;
+        const label = document.getElementById("footer-whatsapp-alt-label");
+        if (label) label.textContent = `WhatsApp 2 (${DATA.marca.telefonoSecundarioVisible})`;
         waAlt.hidden = false;
       } else {
         waAlt.hidden = true;
@@ -803,12 +805,14 @@
     const ig = document.getElementById("footer-instagram");
     if (ig && DATA.marca.instagram) {
       ig.href = DATA.marca.instagram;
-      ig.textContent = DATA.marca.instagramHandle || "Instagram";
+      const label = document.getElementById("footer-instagram-label");
+      if (label) label.textContent = DATA.marca.instagramHandle || "Instagram";
     }
     const email = document.getElementById("footer-email");
     if (email) {
       email.href = `mailto:${DATA.marca.email}`;
-      email.textContent = DATA.marca.email;
+      const label = document.getElementById("footer-email-label");
+      if (label) label.textContent = DATA.marca.email;
     }
   }
 

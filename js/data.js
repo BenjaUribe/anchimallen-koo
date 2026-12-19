@@ -14,7 +14,7 @@ window.ANCHIMALLEN_DATA = {
   marca: {
     nombre: "Anchimallén-Koo",
     lema: "Agua de Duende",
-    subtitulo: "Cerveza Artesanal · Puerto Fuy & Neltume",
+    subtitulo: "Cerveza Artesanal · Puerto Fuy",
     ubicacionCorta: "Galpón Gastronómico · Camino Internacional s/n, Puerto Fuy",
     historiaCorta:
       "Con más de 3 años de trayectoria como cerveceros artesanales, elaboramos nuestra cerveza con agua de vertiente natural y la mejor calidad en insumos y lúpulos.",
@@ -182,11 +182,11 @@ window.ANCHIMALLEN_DATA = {
    * Formatos PARA SERVIR en local (Galpón Gastronómico)
    */
   formatosParaServir: [
-    { nombre: "Chop 330 cc", precio: 3000, nota: "Individual" },
-    { nombre: "Chop 590 cc", precio: 4000, nota: "Grande" },
-    { nombre: "Vaso 645 cc", precio: 5000, nota: "Extra grande" },
-    { nombre: "Pitcher 1,7 L", precio: 10000, nota: "Para compartir" },
-    { nombre: "Dispensador 3 L", precio: 20000, nota: "Para mesa / grupo" }
+    { id: "chop-330", nombre: "Chop 330 cc", precio: 3000, nota: "Individual" },
+    { id: "chop-590", nombre: "Chop 590 cc", precio: 4000, nota: "Grande" },
+    { id: "vaso-645", nombre: "Vaso 645 cc", precio: 5000, nota: "Extra grande" },
+    { id: "pitcher-17l", nombre: "Pitcher 1,7 L", precio: 10000, nota: "Para compartir" },
+    { id: "dispensador-3l", nombre: "Dispensador 3 L", precio: 20000, nota: "Para mesa / grupo" }
   ],
 
   /**

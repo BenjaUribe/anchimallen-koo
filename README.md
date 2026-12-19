@@ -13,10 +13,8 @@ anchimallen-koo/
 ├── css/
 │   └── styles.css                # Estilos responsive (mobile-first) e identidad de marca
 ├── js/
-│   ├── data.js                   # Archivo único de configuración editable
-│   └── app.js                    # Navegación, horarios en vivo, mapa Leaflet, Sheets y WhatsApp
-├── docs/
-│   └── google-apps-script.gs     # Código de Apps Script para gestionar precios/carta desde Google Sheets
+│   ├── data.js                   # Configuración base y respaldo offline (horarios, mapa, catálogo)
+│   └── app.js                    # Navegación, horarios en vivo, mapa Leaflet, Google Sheets y WhatsApp
 └── assets/
     └── img/
         ├── logo-240.png          # Logo optimizado usado en la web (48 KB)
@@ -68,13 +66,14 @@ anchimallen-koo/
 
 ## Cómo editar contenido
 
-Todo el contenido editable está centralizado en `js/data.js`:
+Los precios de cervezas, formatos para servir y la carta del Food Truck se actualizan desde **Google Sheets** (ver sección siguiente). La configuración general y respaldo local está en `js/data.js`:
 
+- **`googleSheetsApiUrl`**: URL `/exec` del Google Apps Script de solo lectura.
 - **`marca`**: nombre, lema (`Agua de Duende`), WhatsApp principal (`56947334188`), segundo WhatsApp (`56997846528`), correo (`anchimallenkoo2021@gmail.com`), Instagram (`@anchimallen_koo`) y medios de pago.
 - **`temporadaConfig`**: `"auto"` (detecta Temporada Alta en Ene–Mar y Jul, o Resto del año según fecha en Chile), `"alta"` o `"regular"`.
 - **`temporadas`**: días y horarios de atención de cada temporada.
 - **`ubicaciones`**: coordenadas `lat`/`lng`, textos y enlaces de Google Maps para ambos pines.
-- **`cervezas`**, **`modalidadesEntrega`** y **`foodtruck`**: variedades, formatos, delivery, platos y precios en CLP.
+- **`cervezas`**, **`formatosParaServir`**, **`modalidadesEntrega`** y **`foodtruck`**: valores de respaldo si el usuario abre la web sin señal antes de la primera sincronización con Google Sheets.
 
 ## Conectar con Google Sheets (Apps Script · solo lectura)
 
