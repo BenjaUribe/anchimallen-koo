@@ -46,7 +46,7 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.5;
   color: var(--ink);
   background-color: var(--bg);
@@ -152,7 +152,7 @@ a {
 }
 
 .brand-sub {
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -195,7 +195,7 @@ a {
   height: 19px;
   padding: 0 5px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   font-weight: 700;
   background: var(--amber);
   color: #fff;
@@ -222,7 +222,7 @@ a {
 
 .eyebrow, .section-kicker {
   margin: 0 0 6px;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -311,7 +311,7 @@ h2 {
   gap: 7px;
   padding: 5px 12px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
@@ -326,7 +326,7 @@ h2 {
 }
 
 .season-tag {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
@@ -347,13 +347,13 @@ h2 {
 
 .status-summary {
   margin: 0 0 6px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
 .status-note {
   margin: 0 0 12px;
-  font-size: 0.83rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -367,7 +367,7 @@ h2 {
 }
 
 .season-switcher-label {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
   margin-right: 4px;
 }
@@ -378,7 +378,7 @@ h2 {
   color: var(--ink-muted);
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
@@ -474,7 +474,7 @@ h2 {
 }
 
 .quick-body span {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -501,7 +501,7 @@ h2 {
   background: transparent;
   padding: 6px 12px;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink-muted);
 }
@@ -549,7 +549,7 @@ h2 {
   color: var(--ink-muted);
   padding: 5px 10px;
   border-radius: 999px;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   font-weight: 700;
   transition: background 0.15s, color 0.15s, border-color 0.15s;
 }
@@ -579,7 +579,7 @@ h2 {
   place-items: center;
   text-align: center;
   padding: 20px;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -627,7 +627,7 @@ h2 {
 .ak-pin-label {
   background: rgba(43, 27, 17, 0.92);
   color: #FFFDF9;
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 999px;
@@ -663,7 +663,7 @@ h2 {
 
 .badge {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.9rem;
   font-weight: 700;
   padding: 3px 9px;
   border-radius: 999px;
@@ -694,7 +694,7 @@ h2 {
 }
 
 .pin-distance {
-  font-size: 0.84rem !important;
+  font-size: 0.9rem !important;
   font-weight: 600;
   color: var(--forest) !important;
 }
@@ -716,7 +716,7 @@ h2 {
   gap: 8px;
   border-radius: 10px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   padding: 10px 15px;
   text-decoration: none;
   border: 1px solid transparent;
@@ -725,7 +725,7 @@ h2 {
 
 .btn-sm {
   padding: 7px 12px;
-  font-size: 0.83rem;
+  font-size: 0.9rem;
 }
 
 .btn-primary {
@@ -762,7 +762,7 @@ h2 {
 .btn-wa-alt {
   width: 100%;
   margin-top: 8px;
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   padding: 9px 12px;
 }
 
@@ -770,7 +770,7 @@ h2 {
   border: 0;
   background: transparent;
   color: var(--closed);
-  font-size: 0.83rem;
+  font-size: 0.9rem;
   font-weight: 600;
   padding: 4px 6px;
 }
@@ -827,7 +827,7 @@ h2 {
 }
 
 .serve-item span {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -840,7 +840,7 @@ h2 {
 
 .delivery-hours-note {
   margin: 0 0 8px;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--forest);
   font-weight: 600;
 }
@@ -921,14 +921,14 @@ h2 {
   gap: 8px;
   flex-wrap: wrap;
   margin: 4px 0 6px;
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
   font-weight: 600;
 }
 
 .beer-desc {
   margin: 0;
-  font-size: 0.89rem;
+  font-size: 0.95rem;
   color: var(--ink-muted);
 }
 
@@ -955,12 +955,12 @@ h2 {
 }
 
 .format-name {
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   font-weight: 600;
 }
 
 .format-price {
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   color: var(--amber-dark);
   font-weight: 700;
 }
@@ -1027,7 +1027,7 @@ h2 {
   padding: 12px;
   border-radius: var(--radius-sm);
   background: var(--bg);
-  font-size: 0.86rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
 }
 
@@ -1037,7 +1037,7 @@ h2 {
   gap: 8px;
   padding: 7px 0;
   border-bottom: 1px dashed var(--border);
-  font-size: 0.88rem;
+  font-size: 0.95rem;
 }
 
 .order-line:last-child {
@@ -1051,7 +1051,7 @@ h2 {
 .order-label {
   display: block;
   margin: 0 0 6px;
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1085,12 +1085,12 @@ h2 {
 .delivery-opt-text {
   display: flex;
   flex-direction: column;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
 }
 
 .delivery-opt-text small {
   color: var(--ink-muted);
-  font-size: 0.77rem;
+  font-size: 0.9rem;
 }
 
 .input {
@@ -1099,7 +1099,7 @@ h2 {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--surface);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 
 .input:focus {
@@ -1123,7 +1123,7 @@ h2 {
 
 .order-disclaimer {
   margin: 8px 0 0;
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   color: var(--ink-muted);
   text-align: center;
 }
@@ -1153,7 +1153,7 @@ h2 {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
 }
 
 /* ==========================================================================
@@ -1191,7 +1191,7 @@ h2 {
 
 .presencial-body p {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.95rem;
   color: var(--ink-muted);
 }
 
@@ -1227,14 +1227,14 @@ h2 {
 
 .ft-schedule-card strong {
   display: block;
-  font-size: 0.92rem;
+  font-size: 1rem;
   color: var(--forest);
   margin-bottom: 3px;
 }
 
 .ft-schedule-card p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   color: var(--ink);
 }
 
@@ -1254,7 +1254,7 @@ h2 {
 
 .menu-pending-box p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   color: var(--ink-muted);
 }
 
@@ -1310,7 +1310,7 @@ h2 {
 
 .menu-item p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   color: var(--ink-muted);
 }
 
@@ -1327,7 +1327,7 @@ h2 {
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  font-size: 0.86rem;
+  font-size: 0.95rem;
   color: var(--ink-muted);
   display: flex;
   flex-wrap: wrap;
@@ -1340,7 +1340,7 @@ h2 {
 .footer {
   border-top: 1px solid var(--border);
   padding: 20px 0 28px;
-  font-size: 0.85rem;
+  font-size: 0.95rem;
   color: var(--ink-muted);
 }
 
@@ -1354,7 +1354,7 @@ h2 {
 
 .footer-meta {
   margin: 2px 0 0;
-  font-size: 0.8rem;
+  font-size: 0.9rem;
 }
 
 .footer-links {
@@ -1365,12 +1365,26 @@ h2 {
 }
 
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-weight: 600;
   text-decoration: none;
 }
 
+.footer-links a svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .footer-age {
-  font-size: 0.78rem;
+  font-size: 0.9rem;
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--surface-alt);
@@ -1398,7 +1412,7 @@ h2 {
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  font-size: 0.73rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--ink-muted);
 }
@@ -1423,7 +1437,7 @@ h2 {
   color: #fff;
   padding: 9px 16px;
   border-radius: 999px;
-  font-size: 0.84rem;
+  font-size: 0.95rem;
   font-weight: 600;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
 }

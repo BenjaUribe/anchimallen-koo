@@ -7,7 +7,7 @@ window.ANCHIMALLEN_DATA = {
   marca: {
     nombre: "Anchimallén-Koo",
     lema: "Agua de Duende",
-    subtitulo: "Cerveza Artesanal · Puerto Fuy & Neltume",
+    subtitulo: "Cerveza Artesanal · Puerto Fuy",
     ubicacionCorta: "Galpón Gastronómico · Camino Internacional s/n, Puerto Fuy",
     historiaCorta:
       "Con más de 3 años de trayectoria como cerveceros artesanales, elaboramos nuestra cerveza con agua de vertiente natural y la mejor calidad en insumos y lúpulos.",
@@ -114,10 +114,10 @@ window.ANCHIMALLEN_DATA = {
       abv: "4,5°",
       descripcion: "Preparada con los mejores granos para una sensación fresca y liviana. Muy elegida especialmente en verano.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
-        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
-        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
-        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)" },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc" },
+        { id: "growler-1l", etiqueta: "Growler 1 L" },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L" }
       ]
     },
     {
@@ -130,10 +130,10 @@ window.ANCHIMALLEN_DATA = {
       abv: "5,0°",
       descripcion: "Nuestra cerveza ámbar es la favorita de todos: equilibrada, con carácter y perfecta para conocer nuestra planta.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
-        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
-        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
-        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)" },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc" },
+        { id: "growler-1l", etiqueta: "Growler 1 L" },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L" }
       ]
     },
     {
@@ -147,10 +147,10 @@ window.ANCHIMALLEN_DATA = {
       destacada: "Con toque de miel",
       descripcion: "Base ámbar suave y aromática con un delicado toque de miel natural del sur, de final redondo y fácil de tomar.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
-        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
-        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
-        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)" },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc" },
+        { id: "growler-1l", etiqueta: "Growler 1 L" },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L" }
       ]
     },
     {
@@ -163,10 +163,10 @@ window.ANCHIMALLEN_DATA = {
       abv: "5,8°",
       descripcion: "Cerveza negra muy intensa, no muy amarga pero con mucho cuerpo. La más elegida para los días fríos.",
       formatos: [
-        { id: "botella-330", etiqueta: "Botella 330 cc (individual)", precio: 3000 },
-        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc", precio: 10000 },
-        { id: "growler-1l", etiqueta: "Growler 1 L", precio: 10000 },
-        { id: "growler-19l", etiqueta: "Growler 1,9 L", precio: 15000 }
+        { id: "botella-330", etiqueta: "Botella 330 cc (individual)" },
+        { id: "caja-4", etiqueta: "Caja 4 botellas × 330 cc" },
+        { id: "growler-1l", etiqueta: "Growler 1 L" },
+        { id: "growler-19l", etiqueta: "Growler 1,9 L" }
       ]
     }
   ],
@@ -175,11 +175,11 @@ window.ANCHIMALLEN_DATA = {
    * Formatos PARA SERVIR en local (Galpón Gastronómico)
    */
   formatosParaServir: [
-    { nombre: "Chop 330 cc", precio: 3000, nota: "Individual" },
-    { nombre: "Chop 590 cc", precio: 4000, nota: "Grande" },
-    { nombre: "Vaso 645 cc", precio: 5000, nota: "Extra grande" },
-    { nombre: "Pitcher 1,7 L", precio: 10000, nota: "Para compartir" },
-    { nombre: "Dispensador 3 L", precio: 20000, nota: "Para mesa / grupo" }
+    { id: "chop-330", nombre: "Chop 330 cc", nota: "Individual" },
+    { id: "chop-590", nombre: "Chop 590 cc", nota: "Grande" },
+    { id: "vaso-645", nombre: "Vaso 645 cc", nota: "Extra grande" },
+    { id: "pitcher-17l", nombre: "Pitcher 1,7 L", nota: "Para compartir" },
+    { id: "dispensador-3l", nombre: "Dispensador 3 L", nota: "Para mesa / grupo" }
   ],
 
   /**
