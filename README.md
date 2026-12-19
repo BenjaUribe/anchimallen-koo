@@ -14,7 +14,9 @@ anchimallen-koo/
 │   └── styles.css                # Estilos responsive (mobile-first) e identidad de marca
 ├── js/
 │   ├── data.js                   # Archivo único de configuración editable
-│   └── app.js                    # Navegación, horarios en vivo, mapa Leaflet y WhatsApp
+│   └── app.js                    # Navegación, horarios en vivo, mapa Leaflet, Sheets y WhatsApp
+├── docs/
+│   └── google-apps-script.gs     # Código de Apps Script para gestionar precios/carta desde Google Sheets
 └── assets/
     └── img/
         ├── logo-240.png          # Logo optimizado usado en la web (48 KB)
@@ -73,6 +75,19 @@ Todo el contenido editable está centralizado en `js/data.js`:
 - **`temporadas`**: días y horarios de atención de cada temporada.
 - **`ubicaciones`**: coordenadas `lat`/`lng`, textos y enlaces de Google Maps para ambos pines.
 - **`cervezas`**, **`modalidadesEntrega`** y **`foodtruck`**: variedades, formatos, delivery, platos y precios en CLP.
+
+## Conectar con Google Sheets (Apps Script · solo lectura)
+
+Para que la clienta actualice precios de cervezas, formatos para servir y la carta del Food Truck editando manualmente su hoja de cálculo:
+
+1. Crea 3 pestañas en Google Sheets con los encabezados indicados al inicio de `docs/google-apps-script.gs`: `Cervezas`, `Para_Servir` y `Foodtruck`.
+2. Ve a **Extensiones → Apps Script**, pega todo el contenido de `docs/google-apps-script.gs` (solo lectura) y guarda (`Ctrl + S`).
+3. Haz clic en **Implementar → Nueva implementación → Aplicación web**:
+   - **Ejecutar como:** Yo
+   - **Quién tiene acceso:** Cualquier persona
+4. Copia la URL que termina en `/exec` y pégala en `googleSheetsApiUrl` dentro de `js/data.js`.
+
+La web guarda una copia en caché local (`localStorage`) y usa `js/data.js` como respaldo, por lo que sigue cargando al instante incluso con mala señal.
 
 ## Pendientes por confirmar
 

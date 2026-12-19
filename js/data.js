@@ -4,6 +4,13 @@
  * sin tocar el diseño ni la lógica de la aplicación.
  */
 window.ANCHIMALLEN_DATA = {
+  /**
+   * URL de la Aplicación Web de Google Apps Script (termina en /exec).
+   * Déjala vacía ("") para usar solo los datos locales de este archivo.
+   * Ver código e instrucciones en docs/google-apps-script.gs
+   */
+  googleSheetsApiUrl: "https://script.google.com/macros/s/AKfycbxwzzzuYiK5yVGUuPEvLnttvJZrTetT-Lpm-I4ZtQcZH3ysG6oYWc6eajoTAfCTK_Hi/exec",
+
   marca: {
     nombre: "Anchimallén-Koo",
     lema: "Agua de Duende",

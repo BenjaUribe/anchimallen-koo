@@ -933,6 +933,79 @@
     });
   }
 
+  // =========================================================================
+  // 8. Sincronización opcional con Google Sheets (Apps Script Web App)
+  // =========================================================================
+  const SHEETS_CACHE_KEY = "ak_sheets_cache_v1";
+
+  function aplicarDatosRemotos(payload) {
+    if (!payload || typeof payload !== "object") return;
+    let huboCambios = false;
+
+    if (Array.isArray(payload.cervezas) && payload.cervezas.length > 0) {
+      DATA.cervezas = payload.cervezas;
+      huboCambios = true;
+    }
+    if (Array.isArray(payload.formatosParaServir) && payload.formatosParaServir.length > 0) {
+      DATA.formatosParaServir = payload.formatosParaServir;
+      huboCambios = true;
+    }
+    if (Array.isArray(payload.foodtruckCategorias) && payload.foodtruckCategorias.length > 0) {
+      DATA.foodtruck.categorias = payload.foodtruckCategorias;
+      huboCambios = true;
+    }
+
+    if (huboCambios) {
+      renderCatalogo();
+      renderParaServir();
+      actualizarResumenPedido();
+      renderFoodtruck();
+    }
+  }
+
+  function cargarDatosDesdeSheets() {
+    const url = (DATA.googleSheetsApiUrl || "").trim();
+    if (!url) return;
+
+    // 1. Aplicar caché local al instante (útil en zonas con mala señal)
+    try {
+      const cached = localStorage.getItem(SHEETS_CACHE_KEY);
+      if (cached) {
+        aplicarDatosRemotos(JSON.parse(cached));
+      }
+    } catch (_) {
+      // Ignorar si localStorage no está disponible
+    }
+
+    // 2. Consultar datos frescos en segundo plano con timeout
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 6500) : null;
+
+    fetch(url, {
+      method: "GET",
+      cache: "no-store",
+      signal: controller ? controller.signal : undefined
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then((payload) => {
+        aplicarDatosRemotos(payload);
+        try {
+          localStorage.setItem(SHEETS_CACHE_KEY, JSON.stringify(payload));
+        } catch (_) {
+          // Ignorar error de cuota
+        }
+      })
+      .catch(() => {
+        // Sin señal o error temporal: se mantienen los datos en caché o data.js local
+      })
+      .finally(() => {
+        if (timeoutId) clearTimeout(timeoutId);
+      });
+  }
+
   function init() {
     renderEstado();
     initLeafletMap();
@@ -944,6 +1017,7 @@
     renderFoodtruck();
     initFooterLinks();
     bindEvents();
+    cargarDatosDesdeSheets();
 
     const initialHash = window.location.hash.replace("#", "");
     if (initialHash === "como-llegar") {
