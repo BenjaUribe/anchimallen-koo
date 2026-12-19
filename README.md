@@ -13,7 +13,8 @@ anchimallen-koo/
 ├── css/
 │   └── styles.css                # Estilos responsive (mobile-first) e identidad de marca
 ├── js/
-│   ├── data.js                   # Archivo único de configuración editable
+│   ├── data.js                   # Contenido general: horarios, catálogo, ubicaciones y carta
+│   ├── precios.js                # Precios de todos los formatos de cerveza
 │   └── app.js                    # Navegación, horarios en vivo, mapa Leaflet y WhatsApp
 └── assets/
     └── img/
@@ -66,13 +67,15 @@ anchimallen-koo/
 
 ## Cómo editar contenido
 
-Todo el contenido editable está centralizado en `js/data.js`:
+El contenido editable se reparte entre `js/data.js` y `js/precios.js`:
 
 - **`marca`**: nombre, lema (`Agua de Duende`), WhatsApp principal (`56947334188`), segundo WhatsApp (`56997846528`), correo (`anchimallenkoo2021@gmail.com`), Instagram (`@anchimallen_koo`) y medios de pago.
 - **`temporadaConfig`**: `"auto"` (detecta Temporada Alta en Ene–Mar y Jul, o Resto del año según fecha en Chile), `"alta"` o `"regular"`.
 - **`temporadas`**: días y horarios de atención de cada temporada.
 - **`ubicaciones`**: coordenadas `lat`/`lng`, textos y enlaces de Google Maps para ambos pines.
-- **`cervezas`**, **`modalidadesEntrega`** y **`foodtruck`**: variedades, formatos, delivery, platos y precios en CLP.
+- **`cervezas`**, **`modalidadesEntrega`** y **`foodtruck`** en `js/data.js`: variedades, formatos, delivery y platos.
+- **Precios de cerveza** en `js/precios.js`: cambia los valores de cada formato (por ejemplo, `"botella-330": 3000`). El mismo precio por formato se aplica a todas las variedades.
+- `js/data.js` mantiene los nombres y descripciones de los formatos; sus IDs deben coincidir con las claves de `js/precios.js`.
 
 ## Pendientes por confirmar
 

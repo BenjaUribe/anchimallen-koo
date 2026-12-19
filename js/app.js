@@ -3,6 +3,10 @@
 
   const DATA = window.ANCHIMALLEN_DATA;
   if (!DATA) return;
+  const PRECIOS_CERVEZA = window.ANCHIMALLEN_PRECIOS_CERVEZA;
+  if (!PRECIOS_CERVEZA) {
+    throw new Error("No se cargó js/precios.js; no se pueden mostrar los precios de cerveza.");
+  }
 
   const DIAS_SEMANA = [
     "Domingo",
@@ -34,6 +38,14 @@
   // Utilidades
   function formatCLP(valor) {
     return "$" + Number(valor || 0).toLocaleString("es-CL");
+  }
+
+  function obtenerPrecioFormatoCerveza(formatoId) {
+    const precio = PRECIOS_CERVEZA[formatoId];
+    if (!Number.isFinite(precio) || precio < 0) {
+      throw new Error(`Falta un precio válido para el formato de cerveza "${formatoId}".`);
+    }
+    return precio;
   }
 
   function escapeHTML(str) {
@@ -435,11 +447,12 @@
           .map((fmt) => {
             const key = claveCarrito(beer.id, fmt.id);
             const qty = state.carrito[key] || 0;
+            const precio = obtenerPrecioFormatoCerveza(fmt.id);
             return `
               <div class="format-row">
                 <div class="format-meta">
                   <span class="format-name">${escapeHTML(fmt.etiqueta)}</span>
-                  <span class="format-price">${formatCLP(fmt.precio)}</span>
+                  <span class="format-price">${formatCLP(precio)}</span>
                 </div>
                 <div class="qty-control" aria-label="Cantidad de ${escapeHTML(beer.nombre)} ${escapeHTML(fmt.etiqueta)}">
                   <button type="button" class="qty-btn" data-qty-delta="-1" data-key="${escapeHTML(key)}" aria-label="Quitar uno" ${qty === 0 ? "disabled" : ""}>−</button>
@@ -485,13 +498,16 @@
 
     grid.innerHTML = DATA.formatosParaServir
       .map(
-        (fmt) => `
-        <div class="serve-item">
-          <strong>${escapeHTML(fmt.nombre)}</strong>
-          <span>${escapeHTML(fmt.nota)}</span>
-          <span class="serve-price">${formatCLP(fmt.precio)}</span>
-        </div>
-      `
+        (fmt) => {
+          const precio = obtenerPrecioFormatoCerveza(fmt.id);
+          return `
+            <div class="serve-item">
+              <strong>${escapeHTML(fmt.nombre)}</strong>
+              <span>${escapeHTML(fmt.nota)}</span>
+              <span class="serve-price">${formatCLP(precio)}</span>
+            </div>
+          `;
+        }
       )
       .join("");
   }
@@ -535,13 +551,14 @@
         const key = claveCarrito(beer.id, fmt.id);
         const qty = state.carrito[key] || 0;
         if (qty > 0) {
+          const precio = obtenerPrecioFormatoCerveza(fmt.id);
           items.push({
             key,
             beerNombre: beer.nombre,
             formatoEtiqueta: fmt.etiqueta,
-            precioUnitario: fmt.precio,
+            precioUnitario: precio,
             cantidad: qty,
-            subtotal: fmt.precio * qty
+            subtotal: precio * qty
           });
         }
       });
@@ -779,13 +796,15 @@
     const wa = document.getElementById("footer-whatsapp");
     if (wa) {
       wa.href = `https://wa.me/${DATA.marca.whatsappNumero}?text=${saludo}`;
-      wa.textContent = `WhatsApp (${DATA.marca.telefonoVisible})`;
+      const label = document.getElementById("footer-whatsapp-label");
+      if (label) label.textContent = `WhatsApp (${DATA.marca.telefonoVisible})`;
     }
     const waAlt = document.getElementById("footer-whatsapp-alt");
     if (waAlt) {
       if (DATA.marca.whatsappSecundario) {
         waAlt.href = `https://wa.me/${DATA.marca.whatsappSecundario}?text=${saludo}`;
-        waAlt.textContent = `WhatsApp 2 (${DATA.marca.telefonoSecundarioVisible})`;
+        const label = document.getElementById("footer-whatsapp-alt-label");
+        if (label) label.textContent = `WhatsApp 2 (${DATA.marca.telefonoSecundarioVisible})`;
         waAlt.hidden = false;
       } else {
         waAlt.hidden = true;
@@ -803,12 +822,14 @@
     const ig = document.getElementById("footer-instagram");
     if (ig && DATA.marca.instagram) {
       ig.href = DATA.marca.instagram;
-      ig.textContent = DATA.marca.instagramHandle || "Instagram";
+      const label = document.getElementById("footer-instagram-label");
+      if (label) label.textContent = DATA.marca.instagramHandle || "Instagram";
     }
     const email = document.getElementById("footer-email");
     if (email) {
       email.href = `mailto:${DATA.marca.email}`;
-      email.textContent = DATA.marca.email;
+      const label = document.getElementById("footer-email-label");
+      if (label) label.textContent = DATA.marca.email;
     }
   }
 
