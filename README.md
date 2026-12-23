@@ -48,10 +48,10 @@ anchimallen-koo/
 
 ## Ubicaciones configuradas
 
-| Pin | Lugar                                          | Coordenadas               | Google Maps                                                            |
-| --- | ---------------------------------------------- | ------------------------- | ---------------------------------------------------------------------- |
-| 1   | **Cervecería Anchimallén-Koo**                 | `-39.872448, -71.8916098` | [Ver pin oficial](https://maps.app.goo.gl/mysHQdsvpKsmWyR98)           |
-| 2   | **Anchimallen_koo food truck** _(referencial)_ | `-39.872972, -71.890500`  | [Ver ubicación referencial](https://maps.app.goo.gl/eoFxZkiDhWB8EM2V6) |
+| Pin | Lugar                          | Coordenadas                | Google Maps                                                                                                                                                                                                    |
+| --- | ------------------------------ | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | **Cervecería Anchimallén-Koo** | `-39.871980, -71.891154`   | [Ver pin oficial](https://maps.app.goo.gl/mysHQdsvpKsmWyR98)                                                                                                                                                   |
+| 2   | **Anchimallen_koo food truck** | `-39.8730407, -71.8904991` | [Ver pin oficial](https://www.google.com/maps/place/Anchimallen_koo+food+truck/@-39.8730407,-71.8911442,147m/data=!3m2!1e3!4b1!4m6!3m5!1s0x96115500110e0d7b:0x7292aa1efe5750f9!8m2!3d-39.8730407!4d-71.8904991!16s%2Fg%2F11_19_s260) |
 
 ## Cómo ejecutar localmente
 
@@ -92,5 +92,4 @@ La web guarda una copia en caché local (`localStorage`) y usa `js/data.js` como
 
 ## Pendientes por confirmar
 
-- Pin oficial en Google Maps de `Anchimallen_koo food truck` (actualmente referencial).
 - _(Opcional)_ Lista de cabañas/emprendimientos aliados si se decide retomar una sección de red local.

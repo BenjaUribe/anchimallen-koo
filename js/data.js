@@ -97,12 +97,12 @@ window.ANCHIMALLEN_DATA = {
       tipo: "Food Truck",
       nombre: "Anchimallen_koo food truck",
       badge: "Solo venta presencial",
-      direccion: "Ubicación referencial · a pasos de nuestra cervecería, Puerto Fuy",
+      direccion: "A pasos de nuestra cervecería, Puerto Fuy",
       referencia: "La cerveza se compra y retira en el Galpón Gastronómico. Atiende 14:00–00:00 hrs en Ene–Mar, vacaciones de invierno, 18 de septiembre y fines de semana largos.",
       distanciaNota: "A ~110 metros (1–2 min caminando) desde el Galpón Gastronómico.",
-      lat: -39.872972,
-      lng: -71.890500,
-      googleMapsUrl: "https://maps.app.goo.gl/eoFxZkiDhWB8EM2V6"
+      lat: -39.8730407,
+      lng: -71.8904991,
+      googleMapsUrl: "https://www.google.com/maps/place/Anchimallen_koo+food+truck/@-39.8730407,-71.8911442,147m/data=!3m2!1e3!4b1!4m6!3m5!1s0x96115500110e0d7b:0x7292aa1efe5750f9!8m2!3d-39.8730407!4d-71.8904991!16s%2Fg%2F11_19_s260"
     }
   ],
 
